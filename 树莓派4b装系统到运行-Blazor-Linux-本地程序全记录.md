@@ -1,22 +1,22 @@
 在Linux下运行gui程序,咱也是第一次做,属于是瞎子过河乱摸一通,写得有什么不对和可以优化的地方,希望各位看官斧正斧正.
 
-##1. 下载烧录器
+## 1. 下载烧录器
 ```
 https://www.raspberrypi.com/software/
 ```
 
-####我选择的是Raspbian 64位系统,并配置好ssh账号密码,wifi,以便启动后可以直接黑屏ssh连接
+#### 我选择的是Raspbian 64位系统,并配置好ssh账号密码,wifi,以便启动后可以直接黑屏ssh连接
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230915234136402-396671960.png)
 
 
-##2. 启用root密码 
+## 2. 启用root密码 
 ```
 sudo passwd root
 reboot
 ```
 
-##3. 安装触摸屏
+## 3. 安装触摸屏
 
 http://www.lcdwiki.com/zh/MHS-3.5inch_RPi_Display
 
@@ -33,7 +33,7 @@ sudo ./MHS35-show
 ```
 LCD驱动安装完成后，系统会自动重启。启动成功后，LCD可以正常显示和触摸就说明驱动安装成功了
 
-####旋转显示方向
+#### 旋转显示方向
 
 执行完毕之后，系统会自动重启，然后显示屏就可以旋转90度正常显示和触摸
 （' 90 '也可以改为0，90，180，270等数值，分别代表旋转角度0度，90度，180度，270度）
@@ -42,16 +42,16 @@ LCD驱动安装完成后，系统会自动重启。启动成功后，LCD可以�
 cd LCD-show/
 sudo ./rotate.sh 180
 ```
-##4. 查看IP地址
+## 4. 查看IP地址
 命令提示符里面输入
 ```
 ping raspberrypi.local
 或者 
 arp -a 
 ```
-##5.远程桌面
+## 5.远程桌面
 
-####启用树莓派 VNC 服务
+#### 启用树莓派 VNC 服务
 
 在终端输入以下命令进入配置界面。
 ```
@@ -60,10 +60,12 @@ sudo raspi-config
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916003211963-2062014582.png)
 
 依次操作：Interfacing Options -> VNC -> Yes。之后系统会提示你是否要安装 VNC 服务，输入 y 之后回车，等待系统自动下载安装完成，一切顺利的话 VNC 服务就启动了！
+
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916003226008-1440051362.png)
+
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916003231455-532515275.png)
 
-####安装tightvncserver,xrdp服务,防火墙ufw例外
+#### 安装tightvncserver,xrdp服务,防火墙ufw例外
 ```
 sudo apt-get install tightvncserver
 sudo apt-get install xrdp
@@ -77,7 +79,7 @@ sudo service xrdp restart
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916004814485-243041614.png)
 
 
-##12. 安装宝塔
+## 12. 安装宝塔
 
 宝塔直接可以拖文件进去,省的要ftp啥的.
 
@@ -86,7 +88,7 @@ su
 wget -O install.sh https://download.bt.cn/install/install-ubuntu_6.0.sh && bash install.sh ed8484bec
 ```
 
-##13. 传输文件
+## 13. 传输文件
 
 [源码BlazorHybrid.Linux](https://github.com/densen2014/BlazorHybrid/tree/master/BlazorHybrid.Linux?WT.mc_id=DT-MVP-5005078)
 
@@ -105,7 +107,7 @@ dotnet publish -r linux-arm64 -f net7.0 -c Release --self-contained /p:PublishSi
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916004340332-284860379.png)
 
-##14. 安装必要环境
+## 14. 安装必要环境
 
 由于测试用的是Sypider,参考一下需要环境 WebKit2GTK
 
@@ -121,7 +123,7 @@ apt list --installed | grep webkit2gtk
 #sudo apt install -y libwebkit2gtk-4.0-dev
 ```
 
-##15. 测试运行
+## 15. 测试运行
 
 需要把执行文件权限改为可运行
 
@@ -133,7 +135,7 @@ chmod +x ./BlazorHybrid.Linux
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916054542726-726002468.png)
 
-##16. 快捷方式
+## 16. 快捷方式
 在`/usr/share/applications` 新建文件 `BlazorHybrid.Linux.desktop` 
 
 ```
@@ -150,7 +152,7 @@ GenericName=DEMO
 Comment[en_GB]=my demo
 ```
 
-##17. 安装dotnet7 sdk
+## 17. 安装dotnet7 sdk
 ```
 wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
 chmod +x ./dotnet-install.sh
@@ -161,11 +163,11 @@ export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools
 dotnet --info
 ```
 
-##18. 附录
+## 18. 附录
 
-###其他Linux系统运行
+### 其他Linux系统运行
 
-####wsl运行截图
+#### wsl运行截图
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916011749040-1538260196.png)
 
@@ -173,7 +175,7 @@ wsl安装图形环境
 
 https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps
 
-####Ubuntu 20.04.6 LTS aarch64 运行截图
+#### Ubuntu 20.04.6 LTS aarch64 运行截图
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230916223401058-847794556.png)
 
@@ -185,10 +187,10 @@ Ubuntu的root账户登录图形界面失败的问题
 
 https://blog.csdn.net/willhu2008/article/details/122892353
 
-####深度OS 20.9 运行截图
+#### 深度OS 20.9 运行截图
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230920181215276-889598549.png)
 
-####统信OS 20.1060 运行截图
+#### 统信OS 20.1060 运行截图
 
 ![](https://img2023.cnblogs.com/blog/1980213/202309/1980213-20230920193049298-1204024843.png)
