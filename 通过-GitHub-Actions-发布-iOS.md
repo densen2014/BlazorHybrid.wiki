@@ -49,4 +49,4 @@
 3. 构建工作流, 第一次要很久很久
 
 
-<img width="1910" height="1806" alt="image" src="https://github.com/user-attachments/assets/35ef9945-d261-4350-ac4b-787d544b9312" />
+<img width="1910" height="1806" alt="image" src="https://github.com/user-attachments/assets/70103bde-edd3-45cc-8506-3ec7454fb9a3" />
