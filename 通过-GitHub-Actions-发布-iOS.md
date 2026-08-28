@@ -47,3 +47,6 @@
 1. 可以直接在 VSC 叫 AI 帮你发布, 会一步步提示你的
 2. mac 端需要装证书后导出.p12
 3. 构建工作流, 第一次要很久很久
+
+
+<img width="1910" height="1806" alt="image" src="https://github.com/user-attachments/assets/35ef9945-d261-4350-ac4b-787d544b9312" />
