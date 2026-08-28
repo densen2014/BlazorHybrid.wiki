@@ -1,4 +1,4 @@
-# 通过 GitHub Actions 发布 iOS
+# 通过 GitHub Actions 发布 iOS  - 免 macOS
 
 仓库根目录的 `publish-yourapp-ios.yml` 工作流会在带 Xcode 26 的 `macos-26` runner 上生成签名 IPA，将 IPA 保存为 GitHub Actions 构件，并上传到 App Store Connect。上传完成后，构建会先出现在 TestFlight；正式上架仍需在 App Store Connect 中选择该构建并提交审核。
 
